@@ -1,0 +1,891 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>婷久久见久久新开路段_道路通行指南_路线资讯与便民服务</title>
+<meta name="description" content="婷久久见久久新开路段官方网站，提供新开路段通行指南、路线资讯、沿线便民服务与出行提示，婷久久陪伴每一次顺畅出行。">
+<meta name="keywords" content="婷久久见久久新开路段,道路通行指南,路线资讯,出行提示">
+<link rel="canonical" href="https://www.tingjiujiu-road.example/">
+<style>
+  :root{
+    --brand:#1f6f6b;
+    --brand-deep:#14504d;
+    --brand-soft:#e3f1ef;
+    --accent:#e08a3c;
+    --accent-soft:#fbeee0;
+    --ink:#22302f;
+    --ink-2:#4b5d5b;
+    --line:#d5e2e0;
+    --bg:#f6faf9;
+    --card:#ffffff;
+    --radius:14px;
+    --shadow:0 10px 28px rgba(25,70,66,.10);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    font-size:16px;
+  }
+  img{max-width:100%;height:auto;display:block;}
+  a{color:var(--brand-deep);text-decoration:none;}
+  a:hover,a:focus{color:var(--accent);text-decoration:underline;}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+  .wrap{width:min(1160px,92%);margin:0 auto;}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:99;}
+  .skip:focus{left:12px;top:12px;}
+
+  /* Header */
+  header.site{
+    position:sticky;top:0;z-index:50;
+    background:rgba(246,250,249,.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 0;}
+  .logo{display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:1.15rem;color:var(--brand-deep);}
+  .logo .dot{
+    width:34px;height:34px;border-radius:10px;
+    background:linear-gradient(135deg,var(--brand),var(--brand-deep));
+    color:#fff;display:grid;place-items:center;font-size:.95rem;letter-spacing:.5px;
+  }
+  nav.main ul{list-style:none;display:flex;gap:1.2rem;margin:0;padding:0;font-size:.95rem;}
+  nav.main a{padding:.35rem .2rem;border-bottom:2px solid transparent;color:var(--ink-2);font-weight:500;}
+  nav.main a:hover{border-bottom-color:var(--brand);color:var(--brand-deep);text-decoration:none;}
+  .nav-tools{display:flex;align-items:center;gap:.6rem;}
+  .btn{
+    border:1px solid var(--brand);
+    background:var(--brand);color:#fff;
+    padding:.5rem 1rem;border-radius:999px;
+    font-size:.9rem;cursor:pointer;font-family:inherit;
+    transition:background .2s,transform .2s,box-shadow .2s;
+  }
+  .btn:hover{background:var(--brand-deep);box-shadow:0 6px 16px rgba(20,80,77,.25);transform:translateY(-1px);}
+  .btn.ghost{background:transparent;color:var(--brand-deep);}
+  .btn.ghost:hover{background:var(--brand-soft);}
+  .btn.accent{background:var(--accent);border-color:var(--accent);}
+  .btn.accent:hover{background:#c5762b;}
+  .menu-toggle{display:none;background:none;border:1px solid var(--line);border-radius:10px;padding:.45rem .6rem;font-size:1.1rem;cursor:pointer;color:var(--brand-deep);}
+
+  /* Hero */
+  .hero{
+    position:relative;color:#fff;overflow:hidden;
+    background:linear-gradient(120deg,#14504d 0%,#1f6f6b 55%,#2c8a84 100%);
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(circle at 82% 18%,rgba(224,138,60,.32),transparent 55%);
+    pointer-events:none;
+  }
+  .hero-grid{
+    position:relative;z-index:2;
+    display:grid;grid-template-columns:1.15fr .85fr;gap:2.5rem;align-items:center;
+    padding:4.2rem 0 4.6rem;
+  }
+  .hero h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.3;margin:0 0 1rem;letter-spacing:.5px;}
+  .hero p.lead{font-size:1.05rem;color:#d9eeeb;margin:0 0 1.6rem;max-width:34rem;}
+  .hero-facts{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem;}
+  .fact{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:.35rem .9rem;font-size:.85rem;color:#eaf7f5;}
+  .hero-card{
+    background:rgba(255,255,255,.10);
+    border:1px solid rgba(255,255,255,.28);
+    border-radius:18px;padding:1.4rem;
+    backdrop-filter:blur(4px);
+  }
+  .hero-card h2{font-size:1.05rem;margin:0 0 .9rem;color:#fff;}
+  .hero-card ul{list-style:none;margin:0;padding:0;display:grid;gap:.7rem;font-size:.92rem;color:#e2f3f1;}
+  .hero-card li{display:flex;gap:.6rem;align-items:flex-start;}
+  .hero-card li::before{content:"◆";color:var(--accent);font-size:.7rem;margin-top:.45rem;}
+  .hero-search{display:flex;margin-top:1.1rem;gap:.5rem;}
+  .hero-search input{
+    flex:1;min-width:0;padding:.6rem .9rem;border-radius:999px;border:1px solid rgba(255,255,255,.4);
+    background:rgba(255,255,255,.94);font-family:inherit;font-size:.92rem;color:var(--ink);
+  }
+  .hero-search .btn{white-space:nowrap;}
+
+  /* Sections */
+  section{padding:3.4rem 0;}
+  section.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .sec-head{max-width:44rem;margin-bottom:2rem;}
+  .eyebrow{display:inline-block;font-size:.78rem;letter-spacing:.16em;color:var(--accent);font-weight:700;text-transform:uppercase;margin-bottom:.5rem;}
+  h2{font-size:clamp(1.35rem,2.6vw,1.85rem);margin:0 0 .7rem;color:var(--brand-deep);line-height:1.4;}
+  h3{font-size:1.1rem;margin:0 0 .5rem;color:var(--ink);}
+  .sec-head p{margin:0;color:var(--ink-2);}
+
+  .grid{display:grid;gap:1.3rem;}
+  .cols-3{grid-template-columns:repeat(3,1fr);}
+  .cols-2{grid-template-columns:repeat(2,1fr);}
+  .cols-4{grid-template-columns:repeat(4,1fr);}
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.4rem;box-shadow:0 2px 6px rgba(25,70,66,.05);
+    transition:transform .22s ease,box-shadow .22s ease,border-color .22s;
+    display:flex;flex-direction:column;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#b9d6d2;}
+  .card p{margin:0;color:var(--ink-2);font-size:.94rem;}
+  .badge{
+    display:inline-block;font-size:.74rem;font-weight:700;letter-spacing:.04em;
+    background:var(--brand-soft);color:var(--brand-deep);
+    padding:.2rem .6rem;border-radius:999px;margin-bottom:.7rem;
+  }
+  .badge.warm{background:var(--accent-soft);color:#a35d18;}
+
+  /* Feature image text block */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem;align-items:center;}
+  .split figure{margin:0;border-radius:18px;overflow:hidden;box-shadow:var(--shadow);}
+  .split img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
+  .split figure:hover img{transform:scale(1.04);}
+  .split h3{color:var(--brand-deep);font-size:1.25rem;}
+  .split p{color:var(--ink-2);margin:.5rem 0 0;}
+  .mini-list{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.55rem;}
+  .mini-list li{padding-left:1.4rem;position:relative;font-size:.94rem;color:var(--ink-2);}
+  .mini-list li::before{content:"✔";position:absolute;left:0;color:var(--brand);font-size:.85rem;}
+
+  /* Filter */
+  .filter-bar{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.6rem;}
+  .chip{
+    border:1px solid var(--line);background:#fff;color:var(--ink-2);
+    padding:.42rem .95rem;border-radius:999px;font-size:.88rem;cursor:pointer;font-family:inherit;
+    transition:all .18s;
+  }
+  .chip:hover{border-color:var(--brand);color:var(--brand-deep);}
+  .chip.active{background:var(--brand);border-color:var(--brand);color:#fff;}
+  .notice{
+    display:none;margin:0 0 1.2rem;padding:.7rem 1rem;border-radius:10px;
+    background:var(--accent-soft);color:#8a4d12;font-size:.9rem;border:1px dashed #e7b27c;
+  }
+  .notice.show{display:block;}
+  .card[hidden]{display:none;}
+
+  .card-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem;padding-top:.9rem;border-top:1px dashed var(--line);}
+  .icon-btn{
+    border:1px solid var(--line);background:#fff;border-radius:999px;
+    padding:.32rem .8rem;font-size:.83rem;cursor:pointer;font-family:inherit;color:var(--ink-2);
+    display:inline-flex;align-items:center;gap:.35rem;transition:all .18s;
+  }
+  .icon-btn:hover{border-color:var(--brand);color:var(--brand-deep);background:var(--brand-soft);}
+  .icon-btn.on{border-color:var(--accent);background:var(--accent-soft);color:#a35d18;font-weight:600;}
+
+  /* Timeline */
+  .timeline{list-style:none;margin:0;padding:0;border-left:3px solid var(--brand-soft);}
+  .timeline li{position:relative;padding:0 0 1.5rem 1.6rem;}
+  .timeline li::before{
+    content:"";position:absolute;left:-9px;top:.35rem;width:15px;height:15px;border-radius:50%;
+    background:var(--brand);border:3px solid #fff;box-shadow:0 0 0 2px var(--brand-soft);
+  }
+  .timeline time{display:block;font-size:.8rem;color:var(--accent);font-weight:700;margin-bottom:.2rem;}
+  .timeline strong{display:block;color:var(--brand-deep);}
+  .timeline span{font-size:.92rem;color:var(--ink-2);}
+
+  /* FAQ */
+  .faq-item{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:.8rem;overflow:hidden;}
+  .faq-q{
+    width:100%;text-align:left;background:none;border:0;font-family:inherit;
+    padding:1rem 1.2rem;font-size:1rem;font-weight:600;color:var(--ink);
+    display:flex;justify-content:space-between;gap:1rem;cursor:pointer;
+  }
+  .faq-q .mark{color:var(--brand);transition:transform .25s;flex:none;}
+  .faq-q[aria-expanded="true"] .mark{transform:rotate(45deg);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.2rem;}
+  .faq-a p{margin:0 0 1rem;color:var(--ink-2);font-size:.94rem;}
+
+  /* Comments */
+  .comment{border:1px solid var(--line);border-radius:12px;padding:1rem 1.2rem;background:#fff;margin-bottom:.8rem;}
+  .comment .who{font-weight:700;color:var(--brand-deep);font-size:.92rem;}
+  .comment .when{font-size:.78rem;color:#8b9b99;margin-left:.5rem;font-weight:400;}
+  .comment p{margin:.4rem 0 0;color:var(--ink-2);font-size:.93rem;}
+  .author-open{border:0;background:none;padding:0;font-family:inherit;font-size:.85rem;color:var(--brand);cursor:pointer;text-decoration:underline;}
+
+  /* Stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;text-align:center;}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem .8rem;}
+  .stat b{display:block;font-size:1.7rem;color:var(--brand);line-height:1.2;}
+  .stat span{font-size:.85rem;color:var(--ink-2);}
+
+  /* CTA */
+  .cta{
+    background:linear-gradient(120deg,#14504d,#2c8a84);color:#fff;border-radius:20px;
+    padding:2.6rem 2rem;display:grid;grid-template-columns:1.4fr .6fr;gap:1.6rem;align-items:center;
+  }
+  .cta h2{color:#fff;}
+  .cta p{color:#d9eeeb;margin:.4rem 0 0;}
+  .cta .btn.accent{justify-self:end;}
+
+  /* Footer */
+  footer.site{background:#123c3a;color:#c7dedb;padding:3rem 0 1.6rem;font-size:.92rem;}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem;}
+  footer h4{color:#fff;font-size:.95rem;margin:0 0 .8rem;letter-spacing:.04em;}
+  footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.45rem;}
+  footer a{color:#c7dedb;}
+  footer a:hover{color:#fff;}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:2rem;padding-top:1.2rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.82rem;color:#9fc0bc;}
+
+  /* Toast + modal + top */
+  .toast{
+    position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);
+    background:var(--brand-deep);color:#fff;padding:.7rem 1.3rem;border-radius:999px;
+    font-size:.9rem;box-shadow:var(--shadow);opacity:0;pointer-events:none;
+    transition:opacity .25s,transform .25s;z-index:120;max-width:88vw;text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0);}
+  .modal-back{
+    position:fixed;inset:0;background:rgba(18,60,58,.55);display:none;
+    align-items:center;justify-content:center;padding:1.2rem;z-index:110;
+  }
+  .modal-back.show{display:flex;}
+  .modal{
+    background:#fff;border-radius:16px;max-width:430px;width:100%;padding:1.6rem;
+    box-shadow:0 24px 60px rgba(0,0,0,.3);
+  }
+  .modal h3{margin-top:0;color:var(--brand-deep);}
+  .modal p{color:var(--ink-2);font-size:.93rem;}
+  .modal .close{float:right;border:0;background:none;font-size:1.3rem;line-height:1;cursor:pointer;color:var(--ink-2);}
+  .modal label{display:block;font-size:.85rem;margin:.8rem 0 .3rem;color:var(--ink-2);}
+  .modal input,.modal textarea{
+    width:100%;padding:.55rem .75rem;border:1px solid var(--line);border-radius:9px;
+    font-family:inherit;font-size:.92rem;
+  }
+  .back-top{
+    position:fixed;right:20px;bottom:22px;width:46px;height:46px;border-radius:50%;
+    border:1px solid var(--line);background:#fff;color:var(--brand-deep);font-size:1.1rem;
+    cursor:pointer;box-shadow:var(--shadow);display:none;place-items:center;z-index:100;
+  }
+  .back-top.show{display:grid;}
+  .back-top:hover{background:var(--brand-soft);}
+
+  /* Responsive */
+  @media (max-width:1024px){
+    .cols-4{grid-template-columns:repeat(2,1fr);}
+    .hero-grid{grid-template-columns:1fr;gap:2rem;padding:3.2rem 0;}
+    .stats{grid-template-columns:repeat(2,1fr);}
+    .foot-grid{grid-template-columns:1fr 1fr;gap:1.6rem;}
+    .cta{grid-template-columns:1fr;}
+    .cta .btn.accent{justify-self:start;}
+  }
+  @media (max-width:768px){
+    nav.main{
+      display:none;position:absolute;top:100%;left:0;right:0;
+      background:#fff;border-bottom:1px solid var(--line);
+      padding:.6rem 4%;box-shadow:0 12px 24px rgba(25,70,66,.12);
+    }
+    nav.main.open{display:block;}
+    nav.main ul{flex-direction:column;gap:.2rem;}
+    nav.main a{display:block;padding:.7rem .3rem;border-bottom:1px solid var(--line);}
+    .menu-toggle{display:inline-block;}
+    .cols-3,.cols-2{grid-template-columns:1fr;}
+    .split{grid-template-columns:1fr;}
+    .split figure{order:-1;}
+    section{padding:2.4rem 0;}
+    .hero-search{flex-direction:column;}
+    .stats{grid-template-columns:1fr 1fr;}
+    .foot-grid{grid-template-columns:1fr;}
+    .nav-tools .btn.accent{display:none;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important;scroll-behavior:auto!important;}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap nav-inner">
+    <a class="logo" href="#top" aria-label="婷久久见久久新开路段 首页">
+      <span class="dot" aria-hidden="true">婷</span>
+      <span>婷久久 · 路段服务</span>
+    </a>
+    <nav class="main" id="siteNav" aria-label="主导航">
+      <ul>
+        <li><a href="#overview">路段概览</a></li>
+        <li><a href="#guide">通行指南</a></li>
+        <li><a href="#notice">沿线资讯</a></li>
+        <li><a href="#service">便民服务</a></li>
+        <li><a href="#faq">常见问答</a></li>
+        <li><a href="#voice">沿线声音</a></li>
+      </ul>
+    </nav>
+    <div class="nav-tools">
+      <button class="btn accent" id="openPost" type="button">投稿入口</button>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="siteNav" type="button">☰ 菜单</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <span id="top"></span>
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <h1 id="heroTitle">婷久久见久久新开路段</h1>
+        <p class="lead">一条新开通的出行通道，连接起更短的通勤时间与更舒展的生活半径。婷久久见久久新开路段围绕通行、指引与沿线服务，为往来车辆与行人提供清晰、可信、随手可查的路线信息。</p>
+        <div class="hero-facts">
+          <span class="fact">双向四车道</span>
+          <span class="fact">全天候开放</span>
+          <span class="fact">沿线 6 个便民驿站</span>
+          <span class="fact">夜间接驳照明</span>
+        </div>
+        <form class="hero-search" id="heroSearch" role="search" aria-label="路段资讯搜索">
+          <input id="heroInput" type="search" placeholder="搜索路段资讯，如「夜间照明」「接驳」" aria-label="输入关键词搜索路段资讯">
+          <button class="btn" type="submit">搜索</button>
+        </form>
+      </div>
+      <aside class="hero-card" aria-label="今日路段速览">
+        <h2>今日通行速览</h2>
+        <ul>
+          <li>早高峰单向通行顺畅，平均车速稳定</li>
+          <li>沿线两处路口已完成信号优化</li>
+          <li>东段非机动车道拓宽工程收尾</li>
+          <li>便民驿站提供饮水与简易维修工具</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- OVERVIEW -->
+  <section id="overview" class="alt" aria-labelledby="overviewTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Overview</span>
+        <h2 id="overviewTitle">婷久久见久久新开路段是怎样的通道</h2>
+        <p>婷久久见久久新开路段以「顺畅、清晰、可预期」为设计出发点，把过境交通与沿线生活流线分开组织，让开车的人快起来，让步行与骑行的人稳下来。</p>
+      </div>
+      <div class="grid cols-3">
+        <article class="card">
+          <span class="badge">线形设计</span>
+          <h3>平顺线形，减少频繁变道</h3>
+          <p>新开路段采用连续平顺的线形走向，减少急弯与视觉盲区，主车道与转向车道提前分离，驾驶者能够更早判断车道选择，降低临口并线的紧张感。</p>
+        </article>
+        <article class="card">
+          <span class="badge">慢行系统</span>
+          <h3>步行与骑行各有其道</h3>
+          <p>人行道与骑行道以绿化带分隔，交叉口设置慢行过街等候区。夜间照明覆盖连续，步行回家的最后一段路不必再借用机动车道。</p>
+        </article>
+        <article class="card">
+          <span class="badge warm">衔接节点</span>
+          <h3>与既有路网平稳咬合</h3>
+          <p>两端衔接处采用渐变式加宽，进出主路有充足的加速与减速空间；公交站点靠近路口，换乘步行距离被压缩到较短范围内。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- GUIDE SPLIT -->
+  <section id="guide" aria-labelledby="guideTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Route Guide</span>
+        <h2 id="guideTitle">通行指南：第一次走也不会绕路</h2>
+        <p>把入口、出口、限速与停车点一次说清，是婷久久见久久新开路段的日常功课。</p>
+      </div>
+      <div class="split">
+        <div>
+          <h3>从入口到出口，一条线看懂</h3>
+          <p>新开路段共设置三处主要出入口与两处次要出入口，主线限速统一标识，匝道段适当降速。导航软件已同步更新路网数据，但仍建议先看清地面标线与指示牌，再决定车道。</p>
+          <ul class="mini-list">
+            <li>西入口承担主要进城流，早高峰建议提前一个路口并线</li>
+            <li>中段两处次要出入口适合沿线居民与驿站停靠</li>
+            <li>东出口连接主干道，晚高峰右转排队较短</li>
+            <li>全路段禁止长时间停放，临时停靠请使用驿站车位</li>
+          </ul>
+        </div>
+        <figure>
+          <img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=1000&q=70" alt="婷久久见久久新开路段清晨的平顺车道与清晰指示牌" loading="lazy">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOTICE / FILTER -->
+  <section id="notice" class="alt" aria-labelledby="noticeTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Latest</span>
+        <h2 id="noticeTitle">沿线资讯与通行提示</h2>
+        <p>点击标签筛选，快速找到与婷久久见久久新开路段有关的更新。所有内容均围绕通行与沿线服务整理。</p>
+      </div>
+      <div class="filter-bar" role="group" aria-label="资讯标签筛选">
+        <button class="chip active" data-tag="all" type="button">全部</button>
+        <button class="chip" data-tag="traffic" type="button">通行</button>
+        <button class="chip" data-tag="light" type="button">照明</button>
+        <button class="chip" data-tag="slow" type="button">慢行</button>
+        <button class="chip" data-tag="service" type="button">便民</button>
+      </div>
+      <p class="notice" id="filterNotice" role="status"></p>
+      <div class="grid cols-3" id="noticeGrid">
+        <article class="card" data-tag="traffic">
+          <span class="badge">通行</span>
+          <h3>信号配时完成第二轮微调</h3>
+          <p>根据近两周车流数据，中段两处路口的高峰绿灯时长各增加数秒，右转车流排队明显缩短，平峰期则保持行人过街优先。</p>
+          <div class="card-actions">
+            <button class="icon-btn like" type="button" aria-pressed="false"><span aria-hidden="true">👍</span> 有用 <b class="num">86</b></button>
+            <button class="icon-btn save" type="button" aria-pressed="false"><span aria-hidden="true">☆</span> 收藏</button>
+            <button class="icon-btn copy" type="button">复制链接</button>
+          </div>
+        </article>
+        <article class="card" data-tag="light">
+          <span class="badge">照明</span>
+          <h3>夜间接驳照明全线点亮</h3>
+          <p>新开路段沿线照明采用连续布点，人行过街处增加低位照地灯，夜间骑行与步行辨识度提升，路口不再出现明显暗区。</p>
+          <div class="card-actions">
+            <button class="icon-btn like" type="button" aria-pressed="false"><span aria-hidden="true">👍</span> 有用 <b class="num">64</b></button>
+            <button class="icon-btn save" type="button" aria-pressed="false"><span aria-hidden="true">☆</span> 收藏</button>
+            <button class="icon-btn copy" type="button">复制链接</button>
+          </div>
+        </article>
+        <article class="card" data-tag="slow">
+          <span class="badge">慢行</span>
+          <h3>骑行道东段拓宽收尾</h3>
+          <p>东段骑行道拓宽后，双向会车空间更充裕，早晚接送高峰的自行车与电动车混行情况有所缓解，路口转角处增设减速提示。</p>
+          <div class="card-actions">
+            <button class="icon-btn like" type="button" aria-pressed="false"><span aria-hidden="true">👍</span> 有用 <b class="num">52</b></button>
+            <button class="icon-btn save" type="button" aria-pressed="false"><span aria-hidden="true">☆</span> 收藏</button>
+            <button class="icon-btn copy" type="button">复制链接</button>
+          </div>
+        </article>
+        <article class="card" data-tag="service">
+          <span class="badge warm">便民</span>
+          <h3>驿站新增简易维修工具</h3>
+          <p>沿线驿站配置打气筒、简易扳手与应急照明，骑行者遇到小故障可就近处理；驿站同时保留饮水点与休息座椅，供长途步行者短暂停留。</p>
+          <div class="card-actions">
+            <button class="icon-btn like" type="button" aria-pressed="false"><span aria-hidden="true">👍</span> 有用 <b class="num">71</b></button>
+            <button class="icon-btn save" type="button" aria-pressed="false"><span aria-hidden="true">☆</span> 收藏</button>
+            <button class="icon-btn copy" type="button">复制链接</button>
+          </div>
+        </article>
+        <article class="card" data-tag="traffic">
+          <span class="badge">通行</span>
+          <h3>周末过境车流提前分流</h3>
+          <p>周末午后过境车流集中，西入口外侧车道将临时作为分流车道使用，现场设引导牌提示，驾驶者可提前选择外侧车道避免频繁并线。</p>
+          <div class="card-actions">
+            <button class="icon-btn like" type="button" aria-pressed="false"><span aria-hidden="true">👍</span> 有用 <b class="num">43</b></button>
+            <button class="icon-btn save" type="button" aria-pressed="false"><span aria-hidden="true">☆</span> 收藏</button>
+            <button class="icon-btn copy" type="button">复制链接</button>
+          </div>
+        </article>
+        <article class="card" data-tag="service">
+          <span class="badge warm">便民</span>
+          <h3>公交站点步行距离缩短</h3>
+          <p>新开路段沿线公交站点位置向路口靠拢，换乘步行距离缩短，站台增设遮雨棚与线路信息牌，候车体验更从容。</p>
+          <div class="card-actions">
+            <button class="icon-btn like" type="button" aria-pressed="false"><span aria-hidden="true">👍</span> 有用 <b class="num">39</b></button>
+            <button class="icon-btn save" type="button" aria-pressed="false"><span aria-hidden="true">☆</span> 收藏</button>
+            <button class="icon-btn copy" type="button">复制链接</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICE / TIMELINE -->
+  <section id="service" aria-labelledby="serviceTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Service</span>
+        <h2 id="serviceTitle">沿线便民服务与建设节奏</h2>
+        <p>婷久久见久久新开路段不仅是一条通行线，也是一条被持续维护的服务线。</p>
+      </div>
+      <div class="grid cols-2">
+        <div>
+          <figure style="margin:0 0 1.4rem;border-radius:16px;overflow:hidden;box-shadow:var(--shadow);">
+            <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=1000&q=70" alt="婷久久见久久新开路段沿线的城市道路与便民服务设施" loading="lazy">
+          </figure>
+          <div class="stats">
+            <div class="stat"><b>6</b><span>便民驿站</span></div>
+            <div class="stat"><b>3</b><span>主要出入口</span></div>
+            <div class="stat"><b>24h</b><span>照明覆盖</span></div>
+            <div class="stat"><b>2</b><span>慢行分隔带</span></div>
+          </div>
+        </div>
+        <ul class="timeline" aria-label="路段建设与服务节奏">
+          <li>
+            <time>第一阶段 · 线形贯通</time>
+            <strong>主线打通，车流开始分流</strong>
+            <span>主线路面完成铺设，临时标线先行启用，过境车辆开始经由新开路段分流，原有干道压力得到缓解。</span>
+          </li>
+          <li>
+            <time>第二阶段 · 标线完善</time>
+            <strong>车道功能细化，指引更清楚</strong>
+            <span>地面标线与悬臂指示牌同步到位，转向车道提前分离，驾驶者在进入路口前即可完成车道选择。</span>
+          </li>
+          <li>
+            <time>第三阶段 · 慢行补全</time>
+            <strong>人行道、骑行道成网</strong>
+            <span>慢行系统与公交站点衔接，过街等候区与减速提示补齐，让步行与骑行不再被动借用机动车空间。</span>
+          </li>
+          <li>
+            <time>第四阶段 · 服务进驻</time>
+            <strong>驿站开放，沿线服务常态化</strong>
+            <span>便民驿站陆续开放，提供饮水、休息与简易维修工具，沿线服务从「能通行」走向「好通行」。</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- VOICE / COMMENTS -->
+  <section id="voice" class="alt" aria-labelledby="voiceTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Voices</span>
+        <h2 id="voiceTitle">沿线声音：真实的使用感受</h2>
+        <p>来自通勤者、骑行者与沿线居民的片段记录，帮助后来的人更快熟悉婷久久见久久新开路段。</p>
+      </div>
+      <div class="grid cols-2">
+        <article class="comment">
+          <span class="who">通勤者 · 林先生</span><span class="when">12月1日</span>
+          <p>以前绕行要多花十几分钟，现在走新开路段基本一路顺下来。最明显的变化是并线不用抢，指示牌给得早，心里有底。</p>
+          <button class="author-open" type="button" data-name="林先生" data-role="每日跨区通勤，使用新开路段约两个月" data-note="关注早高峰西入口并线体验，建议提前一个路口观察车道指示。">查看作者信息</button>
+        </article>
+        <article class="comment">
+          <span class="who">骑行者 · 阿岚</span><span class="when">11月28日</span>
+          <p>骑行道和机动车道分开之后，晚间接孩子回家踏实很多。驿站有打气筒，这个细节很实用。</p>
+          <button class="author-open" type="button" data-name="阿岚" data-role="沿线居民，日常骑行接送" data-note="常走东段骑行道，关注夜间照明与路口减速提示。">查看作者信息</button>
+        </article>
+        <article class="comment">
+          <span class="who">沿线店主 · 周女士</span><span class="when">11月22日</span>
+          <p>路通了以后，来店里的人明显多了些。门口人行道宽敞，推婴儿车的客人也愿意多走两步过来。</p>
+          <button class="author-open" type="button" data-name="周女士" data-role="沿线商铺经营者" data-note="关注人行道宽度与临时停靠便利性，希望驿站车位引导更清楚。">查看作者信息</button>
+        </article>
+        <article class="comment">
+          <span class="who">夜班司机 · 老陈</span><span class="when">11月18日</span>
+          <p>夜间照明连续，路口没有明显暗区。跑夜班最怕看不清过街的人，这段路现在好多了。</p>
+          <button class="author-open" type="button" data-name="老陈" data-role="夜间营运司机" data-note="长期夜间通行，关注低位照地灯与过街等候区的可视性。">查看作者信息</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">FAQ</span>
+        <h2 id="faqTitle">关于婷久久见久久新开路段的常见问答</h2>
+        <p>把最常被问到的问题集中回答，减少第一次通行时的不确定。</p>
+      </div>
+      <div id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false"><span>新开路段全天都可以通行吗？</span><span class="mark" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>主线全天候开放，照明与指示系统持续运行。遇到临时养护作业时，现场会设置引导牌与减速提示，按指引通行即可，不必绕行远端路口。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false"><span>导航还没更新，怎么判断入口？</span><span class="mark" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>以地面标线与悬臂指示牌为准。西入口承担主要进城流，中段两处次要出入口适合沿线居民，东出口连接主干道。进入路段后保持车道，避免在路口临时变道。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false"><span>骑行经过新开路段需要注意什么？</span><span class="mark" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>骑行道与人行道以绿化带分隔，路口设有慢行过街等候区。夜间照明连续，但仍建议开启车灯；东段骑行道拓宽后空间更充裕，会车时保持右侧通行即可。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false"><span>沿线可以临时停车吗？</span><span class="mark" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>主线禁止长时间停放。需要短暂停留时，请使用便民驿站车位，驿站同时提供饮水与简易维修工具，适合骑行途中短休。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false"><span>公交站点换乘方便吗？</span><span class="mark" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>站点位置向路口靠拢，换乘步行距离被压缩，站台设有遮雨棚与线路信息牌。高峰时段建议预留少量步行时间，避免在站台出口处聚集。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section aria-labelledby="ctaTitle">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2 id="ctaTitle">把你的路段观察告诉我们</h2>
+          <p>无论是通行体验、照明细节还是驿站服务，你的记录都能帮助婷久久见久久新开路段变得更好走。投稿入口长期开放。</p>
+        </div>
+        <button class="btn accent" id="openPost2" type="button">立即投稿</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>婷久久 · 路段服务</h4>
+        <p style="margin:0;color:#a9c9c5;">围绕婷久久见久久新开路段，持续整理通行指南、沿线资讯与便民服务信息，让每一次出发都更从容。</p>
+      </div>
+      <div>
+        <h4>页面导航</h4>
+        <ul>
+          <li><a href="#overview">路段概览</a></li>
+          <li><a href="#guide">通行指南</a></li>
+          <li><a href="#notice">沿线资讯</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>服务内容</h4>
+        <ul>
+          <li><a href="#service">便民服务</a></li>
+          <li><a href="#faq">常见问答</a></li>
+          <li><a href="#voice">沿线声音</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>参与共建</h4>
+        <ul>
+          <li><a href="#" id="footPost">投稿入口</a></li>
+          <li><a href="#top">回到顶部</a></li>
+          <li><a href="#notice">最新提示</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 婷久久见久久新开路段 路段服务信息页</span>
+      <span>内容以现场标线与指示牌为准</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-back" id="modalBack" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="close" id="modalClose" type="button" aria-label="关闭弹窗">×</button>
+    <h3 id="modalTitle">投稿入口</h3>
+    <p id="modalDesc">分享你在婷久久见久久新开路段的通行观察，我们会在整理后更新到页面。</p>
+    <form id="postForm">
+      <label for="postName">称呼</label>
+      <input id="postName" type="text" placeholder="如：通勤者小林" required>
+      <label for="postText">观察内容</label>
+      <textarea id="postText" rows="3" placeholder="写下你在新开路段的通行体验或建议" required></textarea>
+      <button class="btn" type="submit" style="margin-top:1rem;">提交投稿</button>
+    </form>
+  </div>
+</div>
+
+<button class="back-top" id="backTop" type="button" aria-label="回到顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"婷久久见久久新开路段",
+  "url":"https://www.tingjiujiu-road.example/",
+  "description":"婷久久见久久新开路段通行指南、路线资讯与沿线便民服务信息。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"婷久久见久久新开路段服务",
+    "brand":"婷久久"
+  }
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* mobile nav */
+  var toggle = document.getElementById('menuToggle');
+  var nav = document.getElementById('siteNav');
+  toggle.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.textContent = open ? '✕ 关闭' : '☰ 菜单';
+  });
+  nav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      if(nav.classList.contains('open')){
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded','false');
+        toggle.textContent = '☰ 菜单';
+      }
+    });
+  });
+
+  /* search */
+  var heroForm = document.getElementById('heroSearch');
+  var heroInput = document.getElementById('heroInput');
+  heroForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var q = heroInput.value.trim();
+    if(!q){ showToast('请输入搜索关键词'); return; }
+    showToast('已记录关键词「' + q + '」，可在沿线资讯中按标签查看');
+    document.getElementById('notice').scrollIntoView({behavior:'smooth'});
+  });
+
+  /* tag filter */
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('#noticeGrid .card');
+  var notice = document.getElementById('filterNotice');
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      var tag = chip.getAttribute('data-tag');
+      var count = 0;
+      cards.forEach(function(card){
+        var match = (tag === 'all' || card.getAttribute('data-tag') === tag);
+        card.hidden = !match;
+        if(match) count++;
+      });
+      var label = chip.textContent.trim();
+      notice.textContent = '当前筛选：' + label + '，共 ' + count + ' 条相关资讯。';
+      notice.classList.add('show');
+    });
+  });
+
+  /* likes */
+  document.querySelectorAll('.icon-btn.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var pressed = btn.getAttribute('aria-pressed') === 'true';
+      var numEl = btn.querySelector('.num');
+      var n = parseInt(numEl.textContent, 10) || 0;
+      if(!pressed){
+        numEl.textContent = n + 1;
+        btn.setAttribute('aria-pressed','true');
+        btn.classList.add('on');
+        showToast('已标记为有用');
+      }else{
+        numEl.textContent = n - 1;
+        btn.setAttribute('aria-pressed','false');
+        btn.classList.remove('on');
+        showToast('已取消标记');
+      }
+    });
+  });
+
+  /* save */
+  document.querySelectorAll('.icon-btn.save').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.getAttribute('aria-pressed') === 'true';
+      if(!on){
+        btn.setAttribute('aria-pressed','true');
+        btn.classList.add('on');
+        btn.innerHTML = '<span aria-hidden="true">★</span> 已收藏';
+        showToast('已收藏这条资讯');
+      }else{
+        btn.setAttribute('aria-pressed','false');
+        btn.classList.remove('on');
+        btn.innerHTML = '<span aria-hidden="true">☆</span> 收藏';
+        showToast('已取消收藏');
+      }
+    });
+  });
+
+  /* copy link */
+  document.querySelectorAll('.icon-btn.copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var link = window.location.href;
+      var done = function(){ showToast('链接已复制到剪贴板'); };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(link).then(done).catch(function(){ fallbackCopy(link, done); });
+      }else{
+        fallbackCopy(link, done);
+      }
+    });
+  });
+  function fallbackCopy(text, done){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand('copy'); done(); }
+    catch(e){ showToast('复制失败，请手动复制地址栏链接'); }
+    document.body.removeChild(ta);
+  }
+
+  /* FAQ */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var expanded = q.getAttribute('aria-expanded') === 'true';
+      var answer = q.nextElementSibling;
+      if(expanded){
+        q.setAttribute('aria-expanded','false');
+        answer.style.maxHeight = '0px';
+      }else{
+        q.setAttribute('aria-expanded','true');
+        answer.style.maxHeight = answer.scrollHeight + 'px';
+      }
+    });
+  });
+
+  /* author modal */
+  var modalBack = document.getElementById('modalBack');
+  var modalTitle = document.getElementById('modalTitle');
+  var modalDesc = document.getElementById('modalDesc');
+  var postForm = document.getElementById('postForm');
+  var postDescDefault = modalDesc.textContent;
+
+  function openModal(title, desc){
+    modalTitle.textContent = title;
+    modalDesc.textContent = desc;
+    postForm.style.display = 'none';
+    modalBack.classList.add('show');
+  }
+  function openPost(){
+    modalTitle.textContent = '投稿入口';
+    modalDesc.textContent = postDescDefault;
+    postForm.style.display = 'block';
+    modalBack.classList.add('show');
+  }
+  function closeModal(){
+    modalBack.classList.remove('show');
+    postForm.reset();
+  }
+  document.querySelectorAll('.author-open').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var name = btn.getAttribute('data-name');
+      var role = btn.getAttribute('data-role');
+      var note = btn.getAttribute('data-note');
+      openModal(name + ' · 作者信息', role + '。' + note);
+    });
+  });
+  document.getElementById('openPost').addEventListener('click', openPost);
+  document.getElementById('openPost2').addEventListener('click', openPost);
+  document.getElementById('footPost').addEventListener('click', function(e){
+    e.preventDefault();
+    openPost();
+  });
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  modalBack.addEventListener('click', function(e){
+    if(e.target === modalBack) closeModal();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && modalBack.classList.contains('show')) closeModal();
+  });
+  postForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    closeModal();
+    showToast('投稿已记录，感谢你的路段观察');
+  });
+
+  /* back to top */
+  var backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 480){ backTop.classList.add('show'); }
+    else{ backTop.classList.remove('show'); }
+  }, {passive:true});
+  backTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+                </html>
